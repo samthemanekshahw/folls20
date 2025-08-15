@@ -1,0 +1,550 @@
+<!--
+Football Blitz
+
+Copyright (c) 2017-present Poki.com
+-->
+<!DOCTYPE html>
+
+<html>
+<head>
+<script type="text/javascript">
+        /**
+		 * Game config
+		 */
+
+		window.config = {
+			debug: false,
+			maxRatio: 16 / 9,
+			minRatio: 9 / 16,
+			numScreenshots: 4,
+			unityWebglBuildUrl: 'Build/FootballBlitz.json',
+			unityWebglLoaderUrl: 'Build/UnityLoader.js'
+		};
+    </script>
+<meta charset="utf-8"/>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<title>Football Blitz Unblocked - ClassRoom6x</title>
+<meta content="classroom6x.gitlab.io" name="website"/>
+<style>* {
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #002B50;
+  font-family: Torus, Arial, Helvetica, sans-serif;
+  color: #fff;
+}
+
+#game-container {
+  position: absolute !important;
+  left: 50%;
+  top: 50%;
+  display: none;
+}
+
+#game,
+#game canvas {
+  width: 100%;
+  height: 100%;
+}
+
+#loader {
+  width: 100%;
+  height: 100%;
+}
+
+/**
+ * Slideshow
+ */
+
+#slideshow {
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  display: flex;
+  user-select: none;
+}
+
+@font-face {
+  font-family: Torus;
+  src:
+      url('//a.poki.com/fonts/torus-bold-webfont.woff2') format('woff2'),
+      url('//a.poki.com/fonts/torus-bold-webfont.woff') format('woff');
+  font-style: bold;
+  font-weight: 700;
+}
+
+/**
+ * Slideshow - Top section
+ */
+
+#thumbnail {
+  box-shadow: 0 1vh 2vh rgba(0, 0, 0, 0.4);
+  /* box-shadow: 0 6px 12px rgba(0, 0, 0, 0.24); */
+  border-radius: 16.667%;
+}
+
+#slideshow-top {
+  display: flex;
+  margin: 2.5vh 0;
+}
+
+#slideshow-top-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex-grow: 1;
+}
+
+#game-title {
+  display: flex;
+  flex-grow: 1;
+  align-items: center;
+}
+
+#progress-container {
+  display: flex;
+  align-items: center;
+  flex-grow: 1;
+  transition: 0.2s ease-out all;
+}
+
+#progress-container.done {
+  opacity: 0;
+}
+
+#progress-bar {
+  background: #fff;
+  width: 100%;
+  overflow: hidden;
+}
+
+#progress-fill {
+  background: #3CF7DC;
+  height: 100%;
+  transition: 0.2s ease-out all;
+  animation-name: fillColor;
+  animation-duration: 3.5s;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+
+@keyframes fillColor {
+  0% {
+    background-color: #3CF7DC;
+  }
+  25% {
+    background-color: #FFA9BE;
+  }
+  50% {
+    background-color: #FFDC00;
+  }
+  75% {
+    background-color: #E0AEF5;
+  }
+  100% {
+    background-color: #3CF7DC;
+  }
+}
+
+@media (orientation: portrait) {
+  #thumbnail {
+    margin-right: 2.4vh;
+  }
+
+  #game-title h1 {
+    font-size: 2vh;
+  }
+
+  #slideshow-top {
+    width: 70vw;
+  }
+
+  #progress-bar {
+    height: 1vh;
+    border-radius: 0.5vh;
+  }
+
+  #progress-fill {
+    border-radius: 0.5vh;
+  }
+
+  #thumbnail {
+    width: 5vh;
+    height: 5vh;
+  }
+
+  #progress-amount {
+    font-size: 2vh;
+    margin-left: 1.5vh;
+    width: 3vh;
+  }
+}
+
+@media (orientation: landscape) {
+  #thumbnail {
+    margin-right: 3vh;
+  }
+
+  #game-title h1 {
+    font-size: 3vh;
+  }
+
+  #slideshow-top {
+    width: 50vw;
+  }
+
+  #progress-bar {
+    height: 1.2vh;
+    border-radius: 0.6vh;
+  }
+
+  #progress-fill {
+    border-radius: 0.6vh;
+  }
+
+  #thumbnail {
+    width: 7.5vh;
+    height: 7.5vh;
+  }
+
+  #progress-amount {
+    font-size: 2.5vh;
+    margin-left: 1.875vh;
+    width: 3.75vh;
+  }
+}
+
+/**
+ * Slideshow - Images section
+ */
+
+#slideshow-images {
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+}
+
+#slideshow-images .image {
+  position: absolute;
+  box-shadow: 0 2.4vh 3.6vh rgba(0, 0, 0, 0.4);
+  transition-property: transform;
+  transition-timing-function: ease-in-out;
+  perspective: 1000px;
+  left: 0;
+  overflow: hidden;
+  /* border: 1vh solid; */
+}
+
+#slideshow-images .image img {
+  width: 100%;
+  height: 100%;
+}
+
+#slideshow-images .image:nth-of-type(1n) {
+  border-color: #3BE8B0;
+}
+
+#slideshow-images .image:nth-of-type(2n) {
+  border-color: #FF6D92;
+}
+
+#slideshow-images .image:nth-of-type(3n) {
+  border-color: #A177FF;
+}
+
+#slideshow-images .image:nth-of-type(4n) {
+  border-color: #FFD200;
+}
+
+#slideshow-images .left,
+#slideshow-images .right {
+  z-index: 1;
+}
+
+#slideshow-images .middle {
+  z-index: 2;
+}
+
+#slideshow-images .left img,
+#slideshow-images .right img {
+  transform: scale(1.05);
+}
+
+#slideshow-images .left img,
+#slideshow-images .right img,
+#slideshow-images .fromLeft img,
+#slideshow-images .fromRight img {
+  filter: blur(1vh);
+}
+
+#slideshow-images .inactive {
+  display: none;
+}
+
+#slideshow-images .inactive.fromLeft,
+#slideshow-images .inactive.fromRight {
+  display: block;
+}
+
+/**
+ * Slideshow - Navigation section
+ */
+
+#slideshow-nav {
+  display: flex;
+  justify-content: center;
+  margin: 2.5vh 0;
+}
+
+#slideshow-nav .bullet {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#slideshow-nav .bullet:after {
+  content: '';
+  background: #fff;
+  border-radius: 0.4vh;
+  width: 0.8vh;
+  height: 0.8vh;
+}
+
+#slideshow-nav .bullet.active:after {
+  background: #009CFF;
+}
+
+#slideshow-nav .bullet {
+  width: 2.5vh;
+  height: 2.5vh;
+}
+
+#slideshow-nav .bullet:after {
+  border-radius: 50%;
+  width: 50%;
+  height: 50%;
+}
+
+/**
+ * Pop-in animation
+ */
+
+#slideshow-nav,
+#slideshow-images {
+  opacity: 0;
+  transition: 0.4s all ease-out;
+  transform: translateY(2vh);
+  perspective: 1000px;
+  transition-delay: 400ms;
+}
+
+#slideshow-nav {
+  transition-delay: 600ms;
+}
+
+#slideshow.active #slideshow-images,
+#slideshow.active #slideshow-nav {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes bounceInDown {
+  from, 60%, 75%, 90%, to {
+    animation-timing-function: cubic-bezier(0.215, 0.610, 0.355, 1.000);
+  }
+
+  0% {
+    transform: translate3d(0, -100vh, 0);
+  }
+
+  40% {
+    transform: translate3d(0, 0.5vh, 0);
+  }
+
+  65% {
+    transform: translate3d(0, -0.2vh, 0);
+  }
+
+  80% {
+    transform: translate3d(0, 0.1vh, 0);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+#slideshow-top {
+  transform: translate3d(0, -20vh, 0);
+  opacity: 0;
+}
+
+#slideshow-top.active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  animation-name: bounceInDown;
+  animation-duration: 0.5s;
+}
+
+/**
+ * Loading dots
+ */
+
+
+@keyframes scaleDelay {
+  0%,
+  80%,
+  100% {
+      transform: scale(0);
+  }
+
+  40% {
+      transform: scale(1);
+  }
+}
+
+.spinner {
+  position: absolute;
+  display: flex;
+  top: 50%;
+  left: 50%;
+  margin-left: -33px;
+  margin-top: -9px;
+  width: 66px;
+}
+.spinner > div {
+  width: 18px;
+  height: 18px;
+  margin: 0 2px;
+  border-radius: 100%;
+  background: #fff;
+  animation: scaleDelay 1.4s infinite ease-in-out both;
+}
+
+.spinner .bounce1 {
+  animation-delay: -.32s;
+}
+
+.spinner .bounce2 {
+  animation-delay: -.16s;
+}</style>
+<script type="text/javascript">(() => {
+	var e = function(e) {
+			var n = RegExp("[?&]" + e + "=([^&]*)").exec(window.location.search);
+			return n && decodeURIComponent(n[1].replace(/\+/g, " "))
+		},
+		n = "kids" === e("tag"),
+		t = new(function() {
+			function e() {
+				var e = this;
+				this.queue = [], this.init = function(n) {
+					return void 0 === n && (n = {}), new Promise((function(t, o) {
+						e.enqueue("init", n, t, o)
+					}))
+				}, this.rewardedBreak = function() {
+					return new Promise((function(e) {
+						e(!1)
+					}))
+				}, this.noArguments = function(n) {
+					return function() {
+						e.enqueue(n)
+					}
+				}, this.oneArgument = function(n) {
+					return function(t) {
+						e.enqueue(n, t)
+					}
+				}, this.handleAutoResolvePromise = function() {
+					return new Promise((function(e) {
+						e()
+					}))
+				}, this.throwNotLoaded = function() {
+					console.debug("PokiSDK is not loaded yet. Not all methods are available.")
+				}
+			}
+			return e.prototype.enqueue = function(e, t, o, i) {
+				var r = {
+					fn: e,
+					options: t,
+					resolveFn: o,
+					rejectFn: i
+				};
+				n ? i && i() : this.queue.push(r)
+			}, e.prototype.dequeue = function() {
+				for (var e = function() {
+						var e = n.queue.shift(),
+							t = e,
+							o = t.fn,
+							i = t.options;
+						"function" == typeof window.PokiSDK[o] ? (null == e ? void 0 : e.resolveFn) || (null == e ? void 0 : e.rejectFn) ? window.PokiSDK[o](i).then((function() {
+							for (var n = [], t = 0; t < arguments.length; t++) n[t] = arguments[t];
+							"function" == typeof e.resolveFn && e.resolveFn.apply(e, n)
+						})).catch((function() {
+							for (var n = [], t = 0; t < arguments.length; t++) n[t] = arguments[t];
+							"function" == typeof e.rejectFn && e.rejectFn.apply(e, n)
+						})) : void 0 !== (null == e ? void 0 : e.fn) && window.PokiSDK[o](i) : console.error("Cannot execute " + e.fn)
+					}, n = this; this.queue.length > 0;) e()
+			}, e
+		}());
+	window.PokiSDK = {
+		init: t.init,
+		initWithVideoHB: t.init,
+		customEvent: t.throwNotLoaded,
+		commercialBreak: t.handleAutoResolvePromise,
+		rewardedBreak: t.rewardedBreak,
+		displayAd: t.throwNotLoaded,
+		destroyAd: t.throwNotLoaded,
+		getLeaderboard: t.handleAutoResolvePromise,
+		getSharableURL: function() {
+			return new Promise((function(e, n) {
+				return n()
+			}))
+		},
+		getURLParam: function(n) {
+			return e("gd" + n) || e(n) || ""
+		}
+	}, ["disableProgrammatic", "gameLoadingStart", "gameLoadingFinished", "gameInteractive", "roundStart", "roundEnd", "muteAd"].forEach((function(e) {
+		window.PokiSDK[e] = t.noArguments(e)
+	})), ["setDebug", "gameplayStart", "gameplayStop", "gameLoadingProgress", "happyTime", "setPlayerAge", "togglePlayerAdvertisingConsent", "logError", "sendHighscore", "setDebugTouchOverlayController"].forEach((function(e) {
+		window.PokiSDK[e] = t.oneArgument(e)
+	}));
+	var o, i = ((o = window.pokiSDKVersion) || (o = e("ab") || "v2.263.0"), "patch/poki-sdk-" + (n ? "kids" : "core") + "-" + o + ".js"),
+		r = document.createElement("script");
+	r.setAttribute("src", i), r.setAttribute("type", "text/javascript"), r.setAttribute("crossOrigin", "anonymous"), r.onload = function() {
+		return t.dequeue()
+	}, document.head.appendChild(r)
+})();</script>
+</head>
+<body style="overflow:hidden;">
+<div id="loader">
+<div id="slideshow">
+<div id="slideshow-top">
+<img alt="Football Blitz" id="thumbnail" src="data:image/jpg;base64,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" title="Football Blitz"/>
+<div id="slideshow-top-container">
+<div id="game-title">
+<h1>Football Blitz</h1>
+</div>
+<div id="progress-container">
+<div id="progress-bar">
+<div id="progress-fill" style="width:0%"></div>
+</div>
+<div id="progress-amount">0%</div>
+</div>
+</div>
+</div>
+<div id="slideshow-images"></div>
+<div id="slideshow-nav"></div>
+</div>
+</div>
+<div id="game-container">
+<div id="game"></div>
+</div>
+<script type="text/javascript">!function(e){function t(i){if(n[i])return n[i].exports;var o=n[i]={i:i,l:!1,exports:{}};return e[i].call(o.exports,o,o.exports,t),o.l=!0,o.exports}var n={};t.m=e,t.c=n,t.d=function(e,n,i){t.o(e,n)||Object.defineProperty(e,n,{configurable:!1,enumerable:!0,get:i})},t.n=function(e){var n=e&&e.__esModule?function(){return e.default}:function(){return e};return t.d(n,"a",n),n},t.o=function(e,t){return Object.prototype.hasOwnProperty.call(e,t)},t.p="",t(t.s=1)}([function(e,t,n){"use strict";function i(){r.style.display="block",s.style.display="none",a(),PokiSDK.gameLoadingFinished(),window.removeSlideshowEventListeners()}function o(){if(!m){m=!0;var e=document.createElement("script");e.src=window.config.unityWebglLoaderUrl,e.addEventListener("load",function(){window.unityGame=window.UnityLoader.instantiate("game",window.config.unityWebglBuildUrl,{onProgress:d,Module:{onRuntimeInitialized:i}})}),PokiSDK.gameLoadingStart(),document.body.appendChild(e)}}function a(){var e=window.innerWidth,t=window.innerHeight,n=e/t;n>window.config.maxRatio?(r.style.height=t+"px",r.style.width=t*window.config.maxRatio+"px"):n<window.config.minRatio?(r.style.width=e+"px",r.style.height=e/window.config.minRatio+"px"):(r.style.width=e+"px",r.style.height=t+"px");var i=r.getBoundingClientRect();r.style.marginLeft=-.5*i.width+"px",r.style.marginTop=-.5*i.height+"px"}function d(e,t){if(e.Module){var n=100*t;l.style.width=n+"%",u.innerHTML=(n<<0)+"%";var i={percentageDone:n};PokiSDK.gameLoadingProgress(i),t>=1&&(c.className="done")}}Object.defineProperty(t,"__esModule",{value:!0}),t.startLoadingGame=o;var r=document.getElementById("game-container"),s=document.getElementById("loader"),c=document.getElementById("progress-container"),l=document.getElementById("progress-fill"),u=document.getElementById("progress-amount"),m=!1;window.addEventListener("resize",a),window.addEventListener("focus",a),window.PokiSDK.init().then(function(){window.pokiBridge?window.unityGame.SendMessage(window.pokiBridge,"ready"):window.pokiReady=!0}).catch(function(){window.pokiBridge?window.unityGame.SendMessage(window.pokiBridge,"adblock"):window.pokiAdBlock=!0,console.log("AdBlocker active")}),window.PokiSDK.setDebug(window.config&&window.config.debug)},function(e,t,n){e.exports=n(2)},function(e,t,n){"use strict";n(0),n(3),n(4)},function(e,t,n){"use strict";function i(){var e=1e3*v,t=E.querySelector("#slideshow-images .right"),n=t.getAttribute("data-idx")<<0;if(t.getAttribute("fullImageLoaded"))window.setTimeout(o,e);else{var i=Date.now();r("screenshots/"+(n+1)+".jpg")(function(n){t.querySelector("img").src=n.src,t.setAttribute("fullImageLoaded",!0);var a=Date.now()-i;a>e?o():window.setTimeout(o,e-a)})}}function o(){if(!A){var e=x+1;e>y-1&&(e=0),a(e)}}function a(e){x=e<<0;var t=x>0?x-1:y-1,n=x<y-1?x+1:0;E.querySelectorAll(".image").forEach(function(e){e.className===S+" left"&&(e.className=S+" fromLeft"),e.className===S+" right"&&(e.className=S+" fromRight"),-1===e.className.indexOf("inactive")&&(e.className+=" inactive")}),E.querySelector('[data-idx="'+x+'"]').className=S+" middle",E.querySelector('[data-idx="'+t+'"]').className=S+" left",E.querySelector('[data-idx="'+n+'"]').className=S+" right",B.querySelectorAll(".bullet").forEach(function(e,t){e.className="bullet",t===x&&(e.className+=" active")}),window.setTimeout(function(){E.querySelectorAll(".inactive").forEach(function(e){e.className=S+" inactive fromRight"})},1e3*p),i()}function d(){var e=window.innerWidth/window.innerHeight,t=m/L*e,n=m;t>w&&(t=w,n=t*L/e);var i=n*g,o=.5-n/2,a=n*f,d=-2*a,r=1+a,s=(1-n)/4-n/2,c=.5-.5*n-(i+n)/2-h,l=1-(1-n)/4-n/2,u=.5+.5*i+h,v=Math.min(s,c),y=Math.max(l,u);N.innerHTML="\n\t\t#slideshow-images {\n\t\t\theight: "+100*t+"vh;\n\t\t}\n\t\t#slideshow-images .image {\n\t\t\ttransition-duration: "+p+"s;\n\t\t\twidth: "+100*n+"vw;\n\t\t\theight: "+100*t+"vh;\n\t\t}\n\t\t#slideshow-images .middle {\n\t\t\ttransform: translateX("+100*o+"vw);\n\t\t}\n\t\t#slideshow-images .left {\n\t\t\ttransform: translateX("+100*v+"vw) scale("+g+");\n\t\t}\n\t\t#slideshow-images .right {\n\t\t\ttransform: translateX("+100*y+"vw) scale("+g+");\n\t\t}\n\t\t#slideshow-images .inactive.fromLeft {\n\t\t\ttransform: translateX("+100*d+"vw) scale("+g*f+");\n\t\t}\n\t\t#slideshow-images .inactive.fromRight {\n\t\t\ttransform: translateX("+100*r+"vw) scale("+g*f+");\n\t\t}\n\t"}function r(e){return function(t){var n=new Image;return"function"==typeof t&&(n.onload=function(){t(n),n.onload=null}),n.src=e,n}}function s(e,t){var n=e.slice(),i=[],o=n.length,a=function(e){i.push(e(function(){0==--o&&t(i)}))};n.forEach(a)}function c(){var e=document.createElement("div");return e.className=S,e}function l(){window.setTimeout(function(){document.getElementById("spinner").remove()},1e3)}var u=n(0),m=.6,w=.7,g=.8,f=.5,h=0,p=.5,v=5,y=window.config.numScreenshots,k=document.getElementById("slideshow"),b=document.getElementById("slideshow-top"),B=document.getElementById("slideshow-nav"),E=document.getElementById("slideshow-images"),S="image",x=0,L=void 0,N=void 0,A=!1;!function(){var e=document.createElement("div");e.setAttribute("id","spinner"),e.className="spinner";for(var t=0;t<3;t++){var n=document.createElement("div");n.className="bounce"+t,e.appendChild(n)}document.body.prepend(e)}(),r("screenshots/1-small.jpg")(function(e){L=e.width/e.height,N=document.createElement("style"),d(),document.body.appendChild(N),window.addEventListener("resize",d);for(var t=0;t<=y-1;t++){var n=document.createElement("div");n.className="bullet"+(0===t?" active":""),n.setAttribute("data-idx",t),B.appendChild(n)}r("thumbnail.jpg")(function(){b.className="active",r("screenshots/1.jpg")(function(e){var t=c();t.className=S+" middle",t.setAttribute("fullImageLoaded",!0),t.setAttribute("data-idx",0),t.appendChild(e),E.appendChild(t);for(var n=[],o=1;o<=y-1;o++)n.push(r("screenshots/"+(o+1)+"-small.jpg"));s(n,function(e){e.forEach(function(e){var t=(e.src.match(/screenshots\/([0-9]+)[-.]/)[1]<<0)-1,n=c();n.appendChild(e),n.setAttribute("data-idx",t),n.className=1===t?S+" right":t===y-1?S+" left":S+" inactive",E.appendChild(n)}),l(),k.className="active",i()}),(0,u.startLoadingGame)()})})}),window.removeSlideshowEventListeners=function(){A=!0}},function(e,t,n){"use strict";window.initPokiBridge=function(e){window.pokiReady||window.pokiAdBlock?window.pokiReady?window.unityGame.SendMessage(e,"ready"):window.pokiAdBlock&&window.unityGame.SendMessage(e,"adblock"):window.pokiBridge=e,window.commercialBreak=function(){PokiSDK.commercialBreak().then(function(){window.unityGame.SendMessage(e,"commercialBreakCompleted")})},window.rewardedBreak=function(){PokiSDK.rewardedBreak().then(function(t){window.unityGame.SendMessage(e,"rewardedBreakCompleted",t.toString())})}}}]);</script>
+</body>
+</html>
